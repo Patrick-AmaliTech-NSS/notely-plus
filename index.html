@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-font="sans-serif">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Notes App - Your Personal Note-Taking Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="landing-header">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="./" class="nav-logo" aria-label="Notes App Home">
+        <img src="./assets/images/logo-dark.svg" alt="Notes App">
+      </a>
+      <div class="nav-actions">
+        <button 
+          type="button"
+          class="theme-toggle" 
+          id="themeToggle" 
+          aria-label="Switch to dark mode"
+          aria-live="polite">
+          <img src="./assets/images/icon-moon.svg" alt="" class="theme-icon" id="themeIcon" aria-hidden="true">
+        </button>
+        <a href="./auth/login.html" class="btn-text">Login</a>
+        <a href="./auth/signup.html" class="btn-primary">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="landing-main">
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Your thoughts, beautifully organized
+        </h1>
+        <p class="hero-description">
+          A modern note-taking app with powerful features like rich text editing, tags, search, and themes. Keep your ideas safe and accessible anywhere.
+        </p>
+        <div class="hero-actions">
+          <a href="./auth/signup.html" class="btn-hero-primary">
+            Get Started Free
+          </a>
+          <a href="./auth/login.html" class="btn-hero-secondary">
+            Login to Your Account
+          </a>
+        </div>
+        <p class="hero-note">
+          No credit card required • Start organizing instantly
+        </p>
+      </div>
+      
+      <div class="hero-visual" role="presentation" aria-hidden="true">
+        <article class="visual-card card-1">
+          <div class="card-header">
+            <div class="card-dot"></div>
+            <div class="card-dot"></div>
+            <div class="card-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <div class="card-line short"></div>
+            <div class="card-line"></div>
+            <div class="card-tags">
+              <span class="card-tag">Work</span>
+              <span class="card-tag">Ideas</span>
+            </div>
+          </div>
+        </article>
+        
+        <article class="visual-card card-2">
+          <div class="card-header">
+            <div class="card-dot"></div>
+            <div class="card-dot"></div>
+            <div class="card-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <div class="card-line"></div>
+            <div class="card-line short"></div>
+            <div class="card-tags">
+              <span class="card-tag">Personal</span>
+            </div>
+          </div>
+        </article>
+        
+        <article class="visual-card card-3">
+          <div class="card-header">
+            <div class="card-dot"></div>
+            <div class="card-dot"></div>
+            <div class="card-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-line short"></div>
+            <div class="card-line"></div>
+            <div class="card-line"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="features-section" aria-labelledby="features-title">
+      <div class="features-container">
+        <h2 class="section-title" id="features-title">Everything you need to stay organized</h2>
+        
+        <ul class="features-grid" role="list">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="./assets/images/icon-home.svg" alt="">
+            </div>
+            <h3 class="feature-title">Rich Text Editor</h3>
+            <p class="feature-description">
+              Format your notes with bold, italic, lists, and more. Express yourself with a powerful editor.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="./assets/images/icon-tag.svg" alt="">
+            </div>
+            <h3 class="feature-title">Smart Tags</h3>
+            <p class="feature-description">
+              Organize notes with tags and find them instantly. Filter and search across all your content.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="./assets/images/icon-search.svg" alt="">
+            </div>
+            <h3 class="feature-title">Instant Search</h3>
+            <p class="feature-description">
+              Find any note in milliseconds. Search by title, content, or tags with real-time results.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="./assets/images/icon-moon.svg" alt="">
+            </div>
+            <h3 class="feature-title">Dark Mode</h3>
+            <p class="feature-description">
+              Easy on the eyes, day or night. Choose light, dark, or system theme to match your mood.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="./assets/images/icon-archive.svg" alt="">
+            </div>
+            <h3 class="feature-title">Archive & Restore</h3>
+            <p class="feature-description">
+              Keep your workspace clean. Archive old notes and restore them anytime you need.
+            </p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="./assets/images/icon-font.svg" alt="">
+            </div>
+            <h3 class="feature-title">Custom Fonts</h3>
+            <p class="feature-description">
+              Choose from Sans-serif, Serif, or Monospace. Make your notes look exactly how you want.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-container">
+        <h2 class="cta-title">Ready to get organized?</h2>
+        <p class="cta-description">
+          Join thousands of users who trust Notes for their daily note-taking needs.
+        </p>
+        <div class="cta-actions">
+          <a href="./auth/signup.html" class="btn-cta">Start Taking Notes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="./assets/images/logo-dark.svg" alt="Notes App">
+      </div>
+      <p class="footer-text">
+        © 2025 Notes App. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/pages/landing.js"></script>
+</body>
+</html>
