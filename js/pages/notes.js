@@ -10,6 +10,8 @@ import {
 } from '../modules/storage.js';
 import { setupNotesList, setupTagsManagement, setupTagInputStyling } from './notes-list.js';
 import { showSuccessToast, showErrorToast } from '../modules/toast.js';
+import { setupExportSection } from '../modules/export.js';
+import { setupImportModal } from '../modules/import.js';
 
 // Import formatNoteContentForQuill from notes-list.js (it's not exported, so we'll create a local version)
 // This function converts plain text to HTML for Quill editor
@@ -142,6 +144,8 @@ function updateEmptyStateMessage(view) {
 function setupNavigation() {
   const allNotesBtn = getDocument('allNotesBtn', 'id');
   const archivedNotesBtn = getDocument('archivedNotesBtn', 'id');
+  const exportImportBtn = getDocument('exportImportBtn', 'id');
+  const exportSection = getDocument('exportSection', 'id');
   const mobileHomeBtn = getDocument('mobileHomeBtn', 'id');
   const mobileArchivedBtn = getDocument('mobileArchivedBtn', 'id');
   
@@ -151,6 +155,7 @@ function setupNavigation() {
     
     const allActive = view === 'all';
     const archivedActive = view === 'archived';
+    const exportActive = view === 'export';
     
     if (allNotesBtn) {
       allNotesBtn.classList.toggle('active', allActive);
@@ -160,6 +165,20 @@ function setupNavigation() {
     if (archivedNotesBtn) {
       archivedNotesBtn.classList.toggle('active', archivedActive);
       archivedNotesBtn.setAttribute('aria-current', archivedActive ? 'page' : null);
+    }
+    
+    if (exportImportBtn) {
+      exportImportBtn.classList.toggle('active', exportActive);
+      exportImportBtn.setAttribute('aria-current', exportActive ? 'page' : null);
+    }
+    
+    if (exportSection) {
+      if (exportActive) {
+        exportSection.classList.add('active');
+      } else {
+        exportSection.classList.remove('active');
+        exportSection.classList.remove('show-selected-view');
+      }
     }
     
     if (mobileHomeBtn) {
@@ -184,11 +203,19 @@ function setupNavigation() {
     }
     
     if (pageTitle) {
-      pageTitle.textContent = allActive ? 'All Notes' : 'Archived Notes';
+      if (exportActive) {
+        pageTitle.textContent = 'Export/Import Notes';
+      } else {
+        pageTitle.textContent = allActive ? 'All Notes' : 'Archived Notes';
+      }
     }
     
     if (mobilePageTitle) {
-      mobilePageTitle.textContent = allActive ? 'All Notes' : 'Archived Notes';
+      if (exportActive) {
+        mobilePageTitle.textContent = 'Export/Import Notes';
+      } else {
+        mobilePageTitle.textContent = allActive ? 'All Notes' : 'Archived Notes';
+      }
     }
     
     // Hide editor when switching views if a note is selected
@@ -203,12 +230,14 @@ function setupNavigation() {
       window.currentNoteId = null;
     }
     
-    updateEmptyStateMessage(view);
-    if (window.renderNotes) window.renderNotes();
-    
-    // Update archive button text based on view
-    if (window.updateArchiveButton) {
-      window.updateArchiveButton();
+    if (!exportActive) {
+      updateEmptyStateMessage(view);
+      if (window.renderNotes) window.renderNotes();
+      
+      // Update archive button text based on view
+      if (window.updateArchiveButton) {
+        window.updateArchiveButton();
+      }
     }
   }
   
@@ -221,6 +250,10 @@ function setupNavigation() {
   
   if (archivedNotesBtn) {
     archivedNotesBtn.addEventListener('click', () => setActiveView('archived'));
+  }
+  
+  if (exportImportBtn) {
+    exportImportBtn.addEventListener('click', () => setActiveView('export'));
   }
   
   if (mobileHomeBtn) {
@@ -1298,6 +1331,8 @@ function initializeNotesPage() {
   setupMobileNavigation();
   setupSearch();
   setupLogout();
+  setupExportSection();
+  setupImportModal();
   
   const { renderNotes, loadNoteIntoEditor } = setupNotesList();
   const { updateSidebarTags } = setupTagsManagement();

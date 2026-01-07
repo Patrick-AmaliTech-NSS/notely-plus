@@ -135,6 +135,10 @@
   flex-shrink: 0;
 }
 
+.sidebar-separator:last-of-type {
+  margin-bottom: var(--spacing-md);
+}
+
 .sidebar-tags-section {
   padding: var(--spacing-md);
   padding-top: var(--spacing-sm);
