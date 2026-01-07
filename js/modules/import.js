@@ -66,6 +66,7 @@ function formatNoteContentForDisplay(content) {
 
 /**
  * Validate imported notes data structure
+ * @param {Object} data - The imported notes data
  */
 function validateImportedData(data) {
   if (!data || typeof data !== 'object') {
